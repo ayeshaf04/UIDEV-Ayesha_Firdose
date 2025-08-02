@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha Firdose - Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #4a42e8;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --gray-color: #ddd;
+            --white-color: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: var(--primary-color) transparent transparent;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--white-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--light-color);
+            border-radius: 3px;
+        }
+
+        .languages-list {
+            list-style: none;
+        }
+
+        .languages-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Main Section */
+        .main-section {
+            background-color: var(--white-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-color);
+        }
+
+        .education-item, .internship-item, .project-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .education-item h4, .internship-item h4, .project-item h4 {
+            margin-bottom: 0.3rem;
+            color: var(--dark-color);
+        }
+
+        .education-item p, .internship-item p, .project-item p {
+            margin-bottom: 0.3rem;
+            color: #666;
+        }
+
+        .education-item .date, .internship-item .date {
+            font-style: italic;
+            color: #777;
+        }
+
+        .internship-item ul, .project-item ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .internship-item ul li, .project-item ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .hobbies-list li {
+            background-color: var(--light-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white-color);
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 99;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AYESHA FIRDOSE</h1>
+            <h2>BSc Graduate in Mathematics & Computer Science</h2>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>CONTACT</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> 8951369251</p>
+                        <p><i class="fas fa-envelope"></i> ayeshafirdose7890@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Tippu Nagar,80 Feet, Hassan</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>SKILLS</h3>
+                    <ul class="skills-list">
+                        <li>Communication & Public Speaking</li>
+                        <li>Leadership & Teamwork</li>
+                        <li>Time Management</li>
+                        <li>Creativity in Teaching & Presentation</li>
+                        <li>Computer Fundamentals</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>LANGUAGES</h3>
+                    <ul class="languages-list">
+                        <li>English</li>
+                        <li>Hindi</li>
+                        <li>Urdu</li>
+                        <li>Kannada</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>HOBBIES</h3>
+                    <ul class="hobbies-list">
+                        <li>DIY Crafts & Mehndi Art</li>
+                        <li>Content Creation</li>
+                        <li>Islamic Literature</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Section -->
+            <main class="main-section">
+                <section class="section">
+                    <h3>ABOUT ME</h3>
+                    <p>BSc graduate in Mathematics and Computer Science with internship experience in teaching and as an academic counselor. Strong foundation in programming logic, analytical thinking, and problem-solving. Familiar with Python, basic web development, and database concepts (SQL). Passionate about technology, learning new tools, and applying skills to solve real-world problems. Eager to begin a career in the IT industry and contribute to innovative, growth-oriented projects.</p>
+                </section>
+
+                <section class="section">
+                    <h3>EDUCATION</h3>
+                    <div class="education-item">
+                        <h4>University of Mysore</h4>
+                        <p>BSc graduate in Math's and CS from Govt. Science college Hassan</p>
+                        <p>CGPA: 8.7</p>
+                        <p class="date">2022 - 2025</p>
+                    </div>
+
+                    <div class="education-item">
+                        <h4>Pre-University (12th Standard)</h4>
+                        <p>Government PU College, Vanivilasa, Hassan</p>
+                        <p>Board: KSEEB | Score: 82%</p>
+                        <p class="date">2020-2022</p>
+                    </div>
+
+                    <div class="education-item">
+                        <h4>KSEEB Board (10th Standard)</h4>
+                        <p>Government High School, Vanivilasa, Hassan</p>
+                        <p>Board: KSEEB | Score: 72%</p>
+                        <p class="date">2019-2020</p>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>INTERNSHIPS</h3>
+                    <div class="internship-item">
+                        <h4>Academic Counselor Intern</h4>
+                        <p>IIPS (Institute for Industrial Performance Studies)</p>
+                        <p class="date">2023</p>
+                        <ul>
+                            <li>Handled admissions and guided students through program selections.</li>
+                            <li>Developed communication and counseling skills.</li>
+                        </ul>
+                    </div>
+
+                    <div class="internship-item">
+                        <h4>Teaching Intern</h4>
+                        <p>Taught 6th and 8th Standard Students in Two Schools</p>
+                        <p class="date">2022</p>
+                        <ul>
+                            <li>Conducted engaging classes using creative methods for subjects like mathematics.</li>
+                            <li>Designed visual learning materials and interactive worksheets.</li>
+                            <li>Received positive feedback from students and faculty.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3>PROJECTS</h3>
+                    <div class="project-item">
+                        <p>Details of projects will be added here.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Ayesha Firdose. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
